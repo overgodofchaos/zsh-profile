@@ -78,6 +78,18 @@ rmdir-progress() {
   rm -rfv -- "$target" | pv -l -s "$count" > /dev/null
 }
 
+install_service() {
+  if (( $# != 1 )) || [[ ! -f "$1" ]]; then
+    print -u2 "Usage: install_service /path/to/service-file.service"
+    return 1
+  fi
+
+  local service_name="${1:t}"
+  sudo cp "$1" "/etc/systemd/system/$service_name" &&
+    sudo systemctl daemon-reload
+}
+
+
 # Aliases
 alias awgup='awg-quick up'
 alias awgdn='awg-quick down'
