@@ -78,7 +78,7 @@ rmdir-progress() {
   rm -rfv -- "$target" | pv -l -s "$count" > /dev/null
 }
 
-install_service() {
+install-service() {
   if (( $# != 1 )) || [[ ! -f "$1" ]]; then
     print -u2 "Usage: install_service /path/to/service-file.service"
     return 1
