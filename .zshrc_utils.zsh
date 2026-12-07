@@ -89,6 +89,14 @@ install-service() {
     sudo systemctl daemon-reload
 }
 
+nvim-dir() {
+  # Exactly one argument that is a directory: open it as the project root
+  if [ "$#" -eq 1 ] && [ -d "$1" ]; then
+    (cd -- "$1" && command nvim .)
+  else
+    command nvim "$@"
+  fi
+}
 
 # Aliases
 alias awgup='awg-quick up'
@@ -96,3 +104,6 @@ alias awgdn='awg-quick down'
 alias wgup='wg-quick up'
 alias wdn='wg-quick down'
 alias sct='systemctl'
+alias nvim='nvim-dir'
+alias nv='nvim-dir'
+
