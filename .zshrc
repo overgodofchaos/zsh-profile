@@ -59,9 +59,10 @@ bindkey '^H' backward-kill-word
 
 source "$HOME/.zshrc_utils.zsh"
 
+# Powerlevel10k
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
 if [[ -f "$HOME/.zshrc_entrypoint.zsh" ]]; then
   source "$HOME/.zshrc_entrypoint.zsh"
 fi
 
-# Powerlevel10k
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
