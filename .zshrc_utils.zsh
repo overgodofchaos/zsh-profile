@@ -89,6 +89,40 @@ install-service() {
     sudo systemctl daemon-reload
 }
 
+docker-publish() {
+  if (( $# < 2 )); then
+    print -u2 "Usage: docker-publish <built-image:tag> <tag> [tag ...]"
+    return 2
+  fi
+
+  local source="$1"
+  shift
+
+  local last_component="${source##*/}"
+  if [[ "$last_component" != *:* ]]; then
+    print -u2 "Error: source image must include a tag, for example image:v1"
+    return 2
+  fi
+
+  local repository="${source%:*}"
+  if ! docker image inspect "$source" >/dev/null 2>&1; then
+    print -u2 "Error: local image not found: $source"
+    return 1
+  fi
+
+  local tag
+
+  for tag in "$@"; do
+    print -- "Tagging ${repository}:${tag}"
+    docker tag "$source" "${repository}:${tag}" || return 1
+  done
+
+  for tag in "$@"; do
+    print -- "Pushing ${repository}:${tag}"
+    docker push "${repository}:${tag}" || return 1
+  done
+}
+
 nvim-dir() {
   # Exactly one argument that is a directory: open it as the project root
   if [ "$#" -eq 1 ] && [ -d "$1" ]; then
